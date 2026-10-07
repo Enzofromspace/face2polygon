@@ -7,7 +7,7 @@ try {
  page.on('console',msg=>{if(msg.type()==='error')console.log('browser console:',msg.text().slice(0,300));});
  await page.goto(process.env.APP_URL||'http://127.0.0.1:5173/?backend=wasm');
  await page.screenshot({path:'/tmp/face2polygon-initial.png',fullPage:true});
- for(const name of ['Fox','Metal','Fawkes','Dalí','Your face']) {
+ for(const name of ['Fox','Metal','Fawkes','Dalí','Solid face','Your face']) {
    const button=page.getByRole('button',{name,exact:true}); await button.click();
    assert.equal(await button.getAttribute('aria-pressed'),'true');
    assert.equal(await page.locator('.mask-option[aria-pressed=true]').count(),1);
@@ -23,6 +23,20 @@ try {
  assert.equal(await detail.inputValue(), '80');
  await detail.focus(); await page.keyboard.press('ArrowRight');
  assert.equal(await detail.inputValue(), '81');
+ await page.getByRole('button',{name:'Solid face',exact:true}).click();
+ assert.equal(await page.getByRole('slider').count(),0);
+ assert.equal(await page.getByRole('button',{name:'Camera colors',exact:true}).getAttribute('aria-pressed'),'true');
+ await page.getByRole('button',{name:'Custom color',exact:true}).click();
+ const hex=page.getByRole('textbox',{name:'Hex',exact:true});
+ await hex.fill('#AbC'); await hex.blur(); assert.equal(await hex.inputValue(),'#aabbcc');
+ const picker=page.getByLabel('Face color picker'); assert.equal(await picker.inputValue(),'#aabbcc');
+ await hex.fill('#1'); assert.equal(await hex.getAttribute('aria-invalid'),'true');
+ assert.equal(await picker.inputValue(),'#aabbcc');
+ await picker.fill('#336699'); assert.equal(await hex.inputValue(),'#336699');
+ await page.getByRole('button',{name:'Your face',exact:true}).click();
+ await page.getByRole('button',{name:'Solid face',exact:true}).click();
+ assert.equal(await hex.inputValue(),'#336699');
+ await page.getByRole('button',{name:'Your face',exact:true}).click();
  await page.getByRole('button',{name:'Enable camera'}).click();
  const monitor=setInterval(async()=>{console.log('Status:',await page.getByRole('status').textContent().catch(()=>''),await page.getByRole('alert').allTextContents().catch(()=>[]));},10000);
  monitor.unref();

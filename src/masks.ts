@@ -1,9 +1,10 @@
 import Delaunator from 'delaunator';
 import type { HeadResult } from './hrffa/types';
 
-export type MaskId = 'default' | 'fox' | 'metal' | 'fawkes' | 'dali';
+export type ArtworkMaskId = 'fox' | 'metal' | 'fawkes' | 'dali';
+export type MaskId = 'default' | 'solid' | 'custom' | ArtworkMaskId;
 export const maskOptions: { id: MaskId; name: string }[] = [
-    { id: 'default', name: 'Your face' }, { id: 'fox', name: 'Fox' },
+    { id: 'default', name: 'Your face' }, { id: 'solid', name: 'Solid face' }, { id: 'fox', name: 'Fox' },
     { id: 'metal', name: 'Metal' }, { id: 'fawkes', name: 'Fawkes' }, { id: 'dali', name: 'Dalí' },
 ];
 type Vertex = [number, number];
@@ -13,7 +14,7 @@ const interior: Vertex[] = [[0,-70],[-48,-45],[48,-45],[-58,0],[58,0],[-25,0],[2
 const palettes = { fox: ['#e8e9df','#d3d7d0','#f8f8ec','#bdc5bf'], metal: ['#555d60','#30383c','#7f8889','#a3aaab'], fawkes: ['#e9dfc8','#cfc4ae','#fff3dc','#b8ad98'], dali: ['#dcc795','#bca571','#f1dfad','#a99062'] };
 
 // Original polygon artwork drawn from the four reference/masks photographs.
-export function maskFacets(id: Exclude<MaskId, 'default'>, detail = 0): Facet[] {
+export function maskFacets(id: ArtworkMaskId, detail = 0): Facet[] {
     const vertices = [...outline, ...interior];
     const facets: Facet[] = [];
     const add = (color: string, ...points: Vertex[]) => facets.push({ color, points });
@@ -99,7 +100,7 @@ export class PolygonMask {
         const alpha = 1-Math.exp(-Math.max(0,elapsed)/(motion > 0.05 ? 20 : 65));
         this.transform = next.map((v,i)=>this.transform ? this.transform[i]+(v-this.transform[i])*alpha : v);
     }
-    draw(ctx: CanvasRenderingContext2D, id: Exclude<MaskId,'default'>, detail: number, debug: boolean) {
+    draw(ctx: CanvasRenderingContext2D, id: ArtworkMaskId, detail: number, debug: boolean) {
         if (!this.transform) return 0;
         const key = `${id}:${detail}`;
         if (key !== this.key) { this.facets = maskFacets(id,detail); this.key = key; }
