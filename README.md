@@ -1,6 +1,15 @@
 # Face → Polygon
 
-A client-side webcam experiment with chunky, flat-shaded facial planes inspired by early 3D games. React + TypeScript + Vite, Canvas 2D, and HRFFA inference in a dedicated worker. Camera frames never leave the browser.
+A client-side webcam experiment with chunky, flat-shaded facial planes inspired by early 3D games. React + TypeScript + Vite, Canvas 2D, and HRFFA inference in a dedicated worker.
+
+## Camera and privacy
+
+**Your video and facial landmarks stay in your browser.** Face → Polygon downloads the models it needs and runs face tracking and rendering on your device. The app doesn't record video, upload images or facial landmarks, or use analytics or advertising trackers.
+
+- Select **Enable camera** to request camera access through your browser. The app never requests microphone access.
+- Switching tabs pauses processing, but the camera can stay active. Select **Stop camera** to release it and end tracking.
+- Select **Save PNG** to download a snapshot to your device. Choose **Transparent** first to leave the webcam background out of the image.
+- Your browser stores your most recently imported mask on this device when local storage is available. Import another mask to replace it, or clear the site's data to remove it.
 
 ## Local development
 
