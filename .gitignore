@@ -7,3 +7,7 @@ public/wasm/
 .DS_Store
 test-results/
 playwright-report/
+
+# Private session notes
+/SESSION-HANDOFF.md
+/session-handoff.md
